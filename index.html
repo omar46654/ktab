@@ -232,7 +232,7 @@ const firebaseConfig={apiKey:'AIzaSyC0-PXUpdBJEFmYQc0EyPfC4_RS2L9PA14',authDomai
     if(stop)stop();stop=ref=null;ready=false;btn.hidden=false;
     btn.textContent=user?'خروج':'ادخل بجوجل';
     label.textContent=user?'أهلاً '+(user.displayName||''):'سجّل دخول عشان بياناتك تتحفظ';
-    btn.onclick=()=>user?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>label.textContent='الدخول فشل، افتح الموقع في كروم أو سفاري وجرّب تاني');
+    btn.onclick=()=>user?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>label.textContent=({'auth/popup-blocked':'المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة','auth/unauthorized-domain':'ضيف omar46654.github.io في Authorized domains','auth/operation-not-allowed':'فعّل Google من Sign-in method'}[e.code]||'الدخول فشل')+' ('+e.code+')');
     if(!user)return;
     ref=db.collection('users').doc(user.uid);
     const other=s.owner&&s.owner!==user.uid;
