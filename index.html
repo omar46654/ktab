@@ -90,6 +90,7 @@ nav a{color:var(--mute)}
 .looks button{flex:1;border-width:2px}
 .looks button[aria-pressed=true]{border-color:var(--ink);font-weight:800}
 .looks .sw-day{background:#fff;color:#2a3bbd}.looks .sw-night{background:#191e3a;color:#edefff}.looks .sw-green{background:#1f6b4f;color:#fff}.looks .sw-plum{background:#6b2f9e;color:#fff}
+button.spine:not(.got){background:var(--c);color:#fff;border:2px dashed #ffffffb0;filter:saturate(.75) brightness(.92)}
 </style>
 </head>
 <body>
@@ -125,6 +126,8 @@ const countdown=()=>{const d=Math.ceil((new Date('2027-01-20T00:00')-new Date())
 const cmp=(a,b)=>String(a).localeCompare(String(b),'ar',{numeric:true});
 const sorted=()=>[...s.houses].sort((a,b)=>(!a.hall)-(!b.hall)||cmp(a.hall,b.hall)||cmp(a.booth,b.booth));
 const of=h=>s.books.filter(b=>trim(b.h)===trim(h.n));
+const colors=['#2a7f6f','#b03a48','#3552b5','#a86a12','#6d4597','#1f6f9c','#8a3f6b','#4f7a2a'];
+const colorOf=n=>colors[Math.max(0,s.houses.findIndex(h=>h.n===n))%colors.length];
 const bookRow=(b,sub)=>{const i=s.books.indexOf(b);return `<div class="row ${b.done?'done':''}" style="padding:6px 0"><input type="checkbox" data-buy="${i}" ${b.done?'checked':''} aria-label="اشتريت ${esc(b.t)}"><div class="grow">${b.must?'★ ':''}${esc(b.t)}<small>${sub?esc(b.h)+'، ':''}${b.done?'دفعت '+num(paid(b)):num(b.p)} ج</small></div><button data-edit="${i}">عدّل</button></div>`};
 const views={
 home(){
@@ -145,7 +148,7 @@ books(){
 <button id="share" class="wide">انسخ القايمة وابعتها</button><textarea id="out" class="wide" rows="5" hidden readonly aria-label="القايمة"></textarea><h2></h2><div class="chips">${[['all','الكل'],['left','لسه'],['must','لازم'],['done','اشتريتهم']].map(([k,l])=>`<button data-filter="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div><div id="list">${list()}</div>`},
 map(){
   const halls=[...new Set(sorted().map(h=>h.hall))];
-  return `<h1>دور النشر وأماكنها</h1><small>خط سير تقريبي بترتيب أرقام الصالات والأجنحة.</small>`+(halls.map(n=>`<h2>${n?'صالة '+esc(n):'محتاجة تحدد مكانها'}</h2><div class="hall">${sorted().filter(h=>h.hall===n).map(h=>`<div class="card"><div class="row"><div class="grow"><b>${esc(h.n)}</b><small>${boothTag(h)}</small>${of(h).length?`<small>كتبك هنا: ${sum(of(h),b=>b.p)} ج</small>`:''}${+h.hall>8?'<small style="color:var(--bad)">راجع رقم الصالة، غالباً فيه غلط</small>':''}</div><button data-house="${s.houses.indexOf(h)}">عدّل</button>${of(h).length?'':`<button data-del="houses:${s.houses.indexOf(h)}">امسح</button>`}</div>${of(h).map(b=>bookRow(b)).join('')}</div>`).join('')}</div>`).join('')||'<div class="card">الخريطة هتظهر أول ما تضيف دار أو كتاب.</div>')},
+  return `<h1>دور النشر وأماكنها</h1><small>خط سير تقريبي بترتيب أرقام الصالات والأجنحة.</small>`+(halls.map(n=>`<h2>${n?'صالة '+esc(n):'محتاجة تحدد مكانها'}</h2><div class="hall">${sorted().filter(h=>h.hall===n).map(h=>`<div class="card" style="border-top:5px solid ${colorOf(h.n)}"><div class="row"><div class="grow"><b>${esc(h.n)}</b><small>${boothTag(h)}</small>${of(h).length?`<small>كتبك هنا: ${sum(of(h),b=>b.p)} ج</small>`:''}${+h.hall>8?'<small style="color:var(--bad)">راجع رقم الصالة، غالباً فيه غلط</small>':''}</div><button data-house="${s.houses.indexOf(h)}">عدّل</button>${of(h).length?'':`<button data-del="houses:${s.houses.indexOf(h)}">امسح</button>`}</div>${of(h).map(b=>bookRow(b)).join('')}</div>`).join('')}</div>`).join('')||'<div class="card">الخريطة هتظهر أول ما تضيف دار أو كتاب.</div>')},
 day(){
   const items=(key,label)=>s[key].map((x,i)=>`<div class="row card ${x.done?'done':''}"><input type="checkbox" data-tick="${key}:${i}" ${x.done?'checked':''} aria-label="تم"><div class="grow">${label(x)}</div><button data-del="${key}:${i}">امسح</button></div>`).join('');
   s.plan.sort((a,b)=>cmp(a.time,b.time));
@@ -155,8 +158,8 @@ day(){
 <h2>نسخة من بياناتك</h2><div class="card"><small>انسخ النص واحفظه، أو الصق نسخة قديمة ودوس استرجاع.</small><textarea id="bk" class="wide" rows="3" aria-label="نسخة البيانات"></textarea><div class="row"><button id="export">طلّع النسخة</button><button id="import">استرجاع</button></div><small id="msg"></small></div>`}
 };
 function shelf(){
-  const colors=['#2a7f6f','#b03a48','#3552b5','#a86a12','#6d4597','#1f6f9c'],got=s.books.filter(b=>b.done).length;
-  return `<h2>رف كتبي</h2><div class="case"><div class="books">${s.books.map((b,i)=>`<button class="spine ${b.done?'got':''} ${b.must?'must':''}" data-edit="${i}" style="--c:${colors[Math.max(0,s.houses.findIndex(h=>h.n===b.h))%6]};height:${104+b.t.length*5%23}px" aria-label="${esc(b.t)}">${esc(b.t)}</button>`).join('')}</div></div><small>${!s.books.length?'الرف مستني أول كتاب.':got===s.books.length?'الرف اكتمل، مبروك! 🎉':'الكتاب بيتلوّن لما تشتريه، وكل دار ليها لون. دوس على أي كتاب تفتحه.'}</small>`;
+  const got=s.books.filter(b=>b.done).length;
+  return `<h2>رف كتبي</h2><div class="case"><div class="books">${s.books.map((b,i)=>`<button class="spine ${b.done?'got':''} ${b.must?'must':''}" data-edit="${i}" style="--c:${colorOf(b.h)};height:${104+b.t.length*5%23}px" aria-label="${esc(b.t)}">${esc(b.t)}</button>`).join('')}</div></div><small>${!s.books.length?'الرف مستني أول كتاب.':got===s.books.length?'الرف اكتمل، مبروك! 🎉':'كل دار ليها لون، واللي اشتريته عليه شريط دهبي. دوس على أي كتاب تفتحه.'}</small>`;
 }
 function list(){
   const r=s.books.filter(b=>(filter==='all'||(filter==='left'&&!b.done)||(filter==='done'&&b.done)||(filter==='must'&&b.must))&&norm(b.t+' '+b.h).includes(norm(query)));
@@ -181,15 +184,19 @@ function openForm(html,submit){
   const d=$('#dlg');d.innerHTML=`<form>${html}<button class="primary">احفظ</button><button type="button" data-close>إلغاء</button></form>`;
   d.querySelector('form').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target)));d.close();draw()};d.showModal();
 }
+const pubField=cur=>`<label ${s.houses.length?'':'hidden'}>دار النشر<select class="wide" name="h">${s.houses.map(h=>`<option value="${esc(h.n)}" ${h.n===cur?'selected':''}>${esc(h.n)}</option>`).join('')}<option value="__new" ${s.houses.length?'':'selected'}>+ دار جديدة</option></select></label><label id="newPub" ${s.houses.length?'hidden':''}>اسم الدار الجديدة<input class="wide" name="hn" ${s.houses.length?'':'required'}></label>`;
 function bookForm(i){
   const b=s.books[i]||{t:'',p:'',h:'',paid:''};
-  openForm(field('اسم الكتاب','t',b.t,'required')+field('دار النشر','h',b.h,'required list="pubs"')+`<datalist id="pubs">${s.houses.map(h=>`<option value="${esc(h.n)}">`).join('')}</datalist>`+field('السعر المتوقع','p',b.p,'inputmode="decimal" pattern="[0-9٠-٩.٫]+" required')+(b.done?field('دفعت فيه كام؟','paid',paid(b),'inputmode="decimal" pattern="[0-9٠-٩.٫]+"'):'')+`<label class="row"><input type="checkbox" name="must" ${b.must?'checked':''}> لازم أرجع بيه</label>`+(s.books[i]?`<button type="button" data-del="books:${i}">امسح الكتاب</button>`:''),o=>{o.must=!!o.must;s.books[i]?Object.assign(s.books[i],o):s.books.push(o)});
+  openForm(field('اسم الكتاب','t',b.t,'required')+pubField(b.h)+field('السعر المتوقع','p',b.p,'inputmode="decimal" pattern="[0-9٠-٩.٫]+" required')+(b.done?field('دفعت فيه كام؟','paid',paid(b),'inputmode="decimal" pattern="[0-9٠-٩.٫]+"'):'')+`<label class="row"><input type="checkbox" name="must" ${b.must?'checked':''}> لازم أرجع بيه</label>`+(s.books[i]?`<button type="button" data-del="books:${i}">امسح الكتاب</button>`:''),o=>{o.must=!!o.must;if(o.h==='__new')o.h=trim(o.hn);delete o.hn;s.books[i]?Object.assign(s.books[i],o):s.books.push(o)});
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(t.id==='addBook')bookForm();
   else if(t.id==='addHouse')openForm('<b>دار نشر جديدة</b>'+field('اسم الدار','n','','required')+addr({}),o=>{if(!trim(o.n))return;place(house(o.n),o,true);location.hash='map'});
   else if(d.house){const h=s.houses[d.house];openForm(field('اسم الدار','n',h.n,'required')+addr(h),o=>{const n=trim(o.n);if(n&&!s.houses.some(x=>x!==h&&norm(x.n)===norm(n))){s.books.forEach(b=>{if(b.h===h.n)b.h=n});h.n=n}place(h,o)})}
+  else if(d.edit)bookForm(+d.edit);
+  else if('close' in d)$('#dlg').close();
+  else if(d.filter){filter=d.filter;draw()}
   else if(d.del){const [k,i]=d.del.split(':');backup=JSON.stringify(s);s[k].splice(+i,1);$('#dlg').close();draw();$('#toast').hidden=false;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#toast').hidden=true,5000)}
   else if('lookSet' in d){s.look=d.lookSet;draw()}
   else if(t.id==='share'){const x=share();try{await navigator.clipboard.writeText(x);t.textContent='اتنسخت'}catch(err){const o=$('#out');o.hidden=false;o.value=x;o.select()}}
@@ -199,7 +206,8 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
-  if(d.buy){const b=s.books[d.buy];b.done=t.checked;b.paid='';draw();if(b.done)bookForm(s.books.indexOf(b))}
+  if(t.name==='h'&&t.tagName==='SELECT'){const on=t.value==='__new';$('#newPub').hidden=!on;$('#newPub input').required=on;return}
+  if(d.buy){const b=s.books[d.buy];b.done=t.checked;b.paid='';draw()}
   else if(d.tick){const [k,i]=d.tick.split(':');s[k][i].done=t.checked;draw()}
   else if(d.set){s[d.set]=t.value;draw()}
 });
