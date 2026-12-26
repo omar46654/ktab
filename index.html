@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يومي في معرض الكتاب</title>
+<meta name="claude:search" content="مخطط لزيارة معرض الكتاب. قايمة كتب بأسعارها، ميزانية، خريطة دور النشر بالصالات، جدول اليوم وحاجات الشنطة، في تطبيق بتبويبات سفلية.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#141a3c;--mute:#626a8c;--line:#dde1f0;--main:#2a3bbd;--on:#fff;--sun:#ffd23f;--bad:#c22f3d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1124;--card:#191e3a;--ink:#edefff;--mute:#a3a9cc;--line:#2d3458;--main:#8f9cff;--on:#0e1124;--bad:#ff8792;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1124;--card:#191e3a;--ink:#edefff;--mute:#a3a9cc;--line:#2d3458;--main:#8f9cff;--on:#0e1124;--bad:#ff8792;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.7 Alexandria,Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px 16px 110px}
+h1{font-size:1.6rem;font-weight:800;margin:4px 0 14px}
+h2{font-size:1rem;font-weight:800;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.hero{background:#2a3bbd;color:#fff;border:0;padding:20px}
+.hero b{display:block;font-size:2.6rem;font-weight:800;line-height:1.3}
+.bar{height:10px;border-radius:9px;background:#ffffff40;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--sun)}
+.ticket{background:var(--sun);color:#141a3c;border:0;border-inline-start:6px dashed var(--bg)}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+small{display:block;color:var(--mute)}
+.hero small,.ticket small{color:inherit;opacity:.85}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;min-width:0;max-width:100%}
+button{cursor:pointer}
+input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--main);flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--main);color:var(--on);border:0;font-weight:500}
+.wide{width:100%}
+.done .grow{text-decoration:line-through;opacity:.55}
+.hall{border-inline-start:3px dashed var(--main);padding-inline-start:14px;margin-inline-start:6px}
+.chips{display:flex;gap:6px;margin-bottom:10px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;max-width:130px;text-align:center;color:var(--mute);text-decoration:none;border-radius:12px;padding:8px 0}
+nav a[aria-current]{background:var(--main);color:var(--on);font-weight:500}
+dialog{width:min(94vw,440px);border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:18px}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:10px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(132px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 14px;justify-content:space-between}
+[hidden]{display:none!important}
+.case{background:linear-gradient(#4a2f1d,#6b462b);border:6px solid #8a5a33;border-radius:16px;padding:10px 10px 0;margin-bottom:6px;box-shadow:inset 0 0 24px #0008}
+.books{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 3px;min-height:136px;background:repeating-linear-gradient(transparent 0 126px,#b9804c 126px 136px)}
+button.spine{height:126px;width:32px;min-height:0;padding:8px 0;margin-bottom:10px;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;border-radius:5px 5px 1px 1px;background:#0003;color:#f6dfc4;border:2px dashed #f6dfc488;position:relative;transition:transform .2s}
+button.spine.got{border:0;color:#fff;background:linear-gradient(90deg,#0004,transparent 30% 75%,#fff3),var(--c);box-shadow:inset 0 10px 0 -6px #ffd23f,inset 0 -10px 0 -6px #ffd23f}
+button.spine.must::after{content:"★";position:absolute;top:0;inset-inline:0;writing-mode:horizontal-tb;color:#ffd23f}
+button.spine:hover,button.spine:focus-visible{transform:translateY(-8px)}
+@media(prefers-reduced-motion:reduce){button.spine{transition:none}}
+h1{font-size:1.3rem;margin:0 0 12px}
+h2{font-size:.95rem;margin:18px 0 8px}
+.card{border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.hero{padding:14px 16px}
+.hero b{font-size:1.7rem}
+.bar{height:6px;margin:6px 0}
+input,select,button,textarea{min-height:40px;border-radius:10px;padding:6px 12px}
+.row button{font-size:.85rem}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:.85rem}
+.fields label:last-child{grid-column:1/-1}
+main{padding-bottom:150px}
+#fab{position:fixed;inset-inline:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));max-width:528px;margin:auto;display:flex;gap:8px;background:none;box-shadow:none}
+#fab button{flex:1;border:0;font-weight:800;min-height:44px;box-shadow:0 4px 14px #0003}
+#addBook{background:var(--sun);color:#141a3c}
+#addHouse{background:var(--main);color:var(--on)}
+#toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+details p{margin:8px 0}
+a{color:var(--main)}
+nav a{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.top h1{margin:0}
+.pill{background:var(--sun);color:#141a3c;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:500;white-space:nowrap}
+.hero{background:var(--hero,linear-gradient(145deg,#2a3bbd,#1b2463))}
+.hero b{font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.75rem;margin-top:10px}
+.stats strong{display:block;font-size:1.15rem}
+.next{border-inline-start:5px solid var(--sun)}
+.warn{border-color:var(--bad)}
+.warn>b{color:var(--bad)}
+.empty{text-align:center;border-style:dashed;padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-look=day]{--bg:#f3f5fb;--card:#fff;--ink:#141a3c;--mute:#565e82;--line:#dde1f0;--main:#2a3bbd;--on:#fff;--bad:#c22f3d;color-scheme:light}
+:root[data-look=night]{--bg:#0e1124;--card:#191e3a;--ink:#edefff;--mute:#a3a9cc;--line:#2d3458;--main:#8f9cff;--on:#0e1124;--bad:#ff8792;color-scheme:dark}
+:root[data-look=green]{--bg:#0f1c18;--card:#172a23;--ink:#eef6f0;--mute:#a4bdb0;--line:#2b463b;--main:#6fd3a5;--on:#0b1a13;--bad:#ff9288;--sun:#f2c14e;--hero:linear-gradient(145deg,#1f6b4f,#123b2d);color-scheme:dark}
+:root[data-look=plum]{--bg:#f6f2fa;--card:#fff;--ink:#2a1640;--mute:#6d5a80;--line:#e3d8ee;--main:#6b2f9e;--on:#fff;--bad:#b9273f;--hero:linear-gradient(145deg,#6b2f9e,#3b1760);color-scheme:light}
+.looks{display:flex;flex-wrap:wrap;gap:8px}
+.looks button{flex:1;border-width:2px}
+.looks button[aria-pressed=true]{border-color:var(--ink);font-weight:800}
+.looks .sw-day{background:#fff;color:#2a3bbd}.looks .sw-night{background:#191e3a;color:#edefff}.looks .sw-green{background:#1f6b4f;color:#fff}.looks .sw-plum{background:#6b2f9e;color:#fff}
+</style>
+</head>
+<body>
+<div id="warn" class="card warn" hidden style="margin:12px">المتصفح مش بيحفظ بياناتك. خد نسخة من تبويب «يومي».</div><main id="app"></main>
+<div id="fab"><button id="addBook">+ كتاب</button><button id="addHouse">+ دار نشر</button></div>
+<div id="toast" class="row" hidden role="status"><span>اتمسح</span><button id="undo">رجّعه</button></div>
+<nav><a href="#home">الرئيسية</a><a href="#books">كتبي</a><a href="#map">دور النشر</a><a href="#day">يومي</a></nav>
+<dialog id="dlg"></dialog>
+<script>
+const K='bookfair',$=q=>document.querySelector(q);
+let s={budget:'',extra:'',date:'',books:[],houses:[],plan:[],bag:[{n:'كاش وفيزا'},{n:'شنطة قماش أو ترولي'},{n:'زجاجة مية'},{n:'كوتشي مريح'},{n:'باور بانك'}]};
+try{Object.assign(s,JSON.parse(localStorage.getItem(K)))}catch(e){}
+let filter='all',query='',backup;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const trim=t=>String(t||'').trim(),num=n=>+(+latin(n).replace('٫','.')||0).toFixed(2);
+const norm=t=>trim(t).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').toLowerCase();
+const sum=(a,f)=>num(a.reduce((t,x)=>t+num(f(x)),0));
+const paid=b=>b.done?(b.paid===''||b.paid==null?b.p:b.paid):0;
+const house=n=>s.houses.find(h=>norm(h.n)===norm(n))||(s.houses.push({n:trim(n)||'من غير دار',hall:'',booth:''}),s.houses.at(-1));
+const latin=t=>trim(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const code=t=>latin(t).replace(/[\s\-_]+/g,'').toUpperCase();
+function parse(t){t=latin(t);const h=t.match(/(?:صال[ةه]|قاع[ةه]|hall)\s*(?:رقم)?\s*[:\-]?\s*(\d+)/i),b=t.match(/(?:جناح|booth)\s*(?:رقم)?\s*[:\-]?\s*([A-Za-z]\s*-?\s*\d+|\d+\s*-?\s*[A-Za-z]?)/i);return{hall:h?h[1]:'',booth:b?code(b[1]):''}}
+const boothTag=h=>h.booth?`جناح <bdi dir="ltr">${esc(h.booth)}</bdi>`:'الجناح لسه';
+const where=h=>h.hall?`صالة ${esc(h.hall)} · ${boothTag(h)}`:'المكان لسه متحددش';
+const addr=h=>{const m=code(h.booth).match(/^([A-Z]*)(.*)$/);return field('رقم الصالة','hall',h.hall||'','inputmode="numeric" placeholder="1"')+'<div class="two">'+field('الجناح (الحرف)','wing',m[1],'dir="ltr" placeholder="B"')+field('رقم الجناح','no',m[2],'dir="ltr" inputmode="numeric" placeholder="28"')+'</div>'};
+function place(h,o,keep){const hall=latin(o.hall),booth=code(o.wing+o.no);if(!keep||hall)h.hall=hall;if(!keep||booth)h.booth=booth}
+const guide=()=>`<details class="card"><summary>دليل معرض القاهرة 2027</summary><p>الدورة 58 من <b>20 يناير لـ 2 فبراير 2027</b>، في مركز مصر للمعارض الدولية بالتجمع الخامس. ضيف الشرف قطر، والشعار «مصر تقرأ».</p>
+<p><b>المواعيد والتذاكر (بتاعة 2026، لحد ما يتعلن الجديد):</b> من 10 الصبح لـ 8 بالليل، والخميس والجمعة لـ 9. التذكرة كانت 5 ج من الشباك، وأتوبيسات المعرض 10 ج.</p>
+<p><b>توزيع صالات 2026:</b> 1 و2 دور مصرية، 3 عربية، 4 هيئات وسور الأزبكية، 5 الطفل. خرايط 2027 فيها صالات أكتر، فراجعها.</p>
+<p><b>نصيحة:</b> إجازة نص السنة بتبدأ 23 يناير، فلو عايز زحمة أقل روح قبلها.</p>
+<a href="https://www.youm7.com/story/2026/12/16/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D8%AA%D8%B9%D9%84%D9%86-%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%85%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D9%81%D9%89/7658368" target="_blank" rel="noopener">خبر خرايط الصالات 2027 (اليوم السابع)</a></details>`;
+const countdown=()=>{const d=Math.ceil((new Date('2027-01-20T00:00')-new Date())/864e5);return d>0?`<span class="pill">باقي ${d} يوم</span>`:''};
+const cmp=(a,b)=>String(a).localeCompare(String(b),'ar',{numeric:true});
+const sorted=()=>[...s.houses].sort((a,b)=>(!a.hall)-(!b.hall)||cmp(a.hall,b.hall)||cmp(a.booth,b.booth));
+const of=h=>s.books.filter(b=>trim(b.h)===trim(h.n));
+const bookRow=(b,sub)=>{const i=s.books.indexOf(b);return `<div class="row ${b.done?'done':''}" style="padding:6px 0"><input type="checkbox" data-buy="${i}" ${b.done?'checked':''} aria-label="اشتريت ${esc(b.t)}"><div class="grow">${b.must?'★ ':''}${esc(b.t)}<small>${sub?esc(b.h)+'، ':''}${b.done?'دفعت '+num(paid(b)):num(b.p)} ج</small></div><button data-edit="${i}">عدّل</button></div>`};
+const views={
+home(){
+  const spent=sum(s.books,paid),left=s.books.filter(b=>!b.done),need=sum(left,b=>b.p),B=num(s.budget),free=num(B-num(s.extra)-spent),after=num(free-need);
+  const next=sorted().find(h=>of(h).some(b=>!b.done));
+  const days=s.date?Math.round((new Date(s.date)-new Date(new Date().toLocaleDateString('en-CA')))/864e5):null;
+  let room=free;const pick=after<0?[...left].sort((a,b)=>(!!b.must)-(!!a.must)||a.p-b.p).filter(b=>num(b.p)<=room&&(room=num(room-b.p),true)):[];
+  const bought=s.books.length-left.length,pct=B>0?Math.min(100,(spent+num(s.extra))/B*100):0;
+  return `<div class="top"><h1>يومي في المعرض</h1>${countdown()}</div>
+<div class="card hero"><small>${s.budget===''?'اكتب ميزانيتك من تحت':free<0?'عدّيت الميزانية بـ':'الفلوس اللي معاك للكتب'}</small><b>${s.budget===''?'—':Math.abs(free)+' ج'}</b><div class="bar"><i style="width:${pct}%"></i></div>
+<div class="stats"><div><strong>${s.books.length}</strong>كتاب</div><div><strong>${bought}</strong>اشتريته</div><div><strong>${need}</strong>ج لسه مطلوبين</div></div></div>
+${s.budget!==''&&after<0?`<div class="card warn"><b>ناقصك ${-after} ج للقايمة كلها</b><small>على قد اللي معاك: ${pick.map(b=>esc(b.t)).join('، ')||'مفيش كتاب يكفيه'}</small></div>`:''}
+${next?`<div class="card next"><small>محطتك الجاية</small><b>${esc(next.n)}</b><div>${where(next)}</div><small>${of(next).filter(b=>!b.done).map(b=>esc(b.t)).join('، ')}</small></div>`:''}
+${s.books.length?shelf():'<div class="card empty"><b>رفّك لسه فاضي</b><small>دوس «+ كتاب» وابدأ قايمتك.</small></div>'}
+<details class="card" ${s.budget===''?'open':''}><summary>الميزانية ويوم الزيارة</summary><div class="fields"><label>الميزانية كلها<input class="wide" inputmode="decimal" data-set="budget" value="${esc(s.budget)}"></label><label>منها مواصلات وأكل<input class="wide" inputmode="decimal" data-set="extra" value="${esc(s.extra)}"></label><label>يوم الزيارة<input class="wide" type="date" min="2027-01-20" max="2027-02-02" data-set="date" value="${esc(s.date)}"></label></div><small>${days===null?'':days>0?'عدد الأيام الباقية: '+days:days===0?'الزيارة النهارده!':'معاد الزيارة عدّى'}</small></details>${guide()}${picker()}`},
+books(){
+  return `<h1>كتبي</h1>${shelf()}<h2>القايمة</h2><input class="wide" id="q" type="search" placeholder="دوّر باسم الكتاب أو الدار" value="${esc(query)}"><h2></h2>
+<button id="share" class="wide">انسخ القايمة وابعتها</button><textarea id="out" class="wide" rows="5" hidden readonly aria-label="القايمة"></textarea><h2></h2><div class="chips">${[['all','الكل'],['left','لسه'],['must','لازم'],['done','اشتريتهم']].map(([k,l])=>`<button data-filter="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div><div id="list">${list()}</div>`},
+map(){
+  const halls=[...new Set(sorted().map(h=>h.hall))];
+  return `<h1>دور النشر وأماكنها</h1><small>خط سير تقريبي بترتيب أرقام الصالات والأجنحة.</small>`+(halls.map(n=>`<h2>${n?'صالة '+esc(n):'محتاجة تحدد مكانها'}</h2><div class="hall">${sorted().filter(h=>h.hall===n).map(h=>`<div class="card"><div class="row"><div class="grow"><b>${esc(h.n)}</b><small>${boothTag(h)}</small>${of(h).length?`<small>كتبك هنا: ${sum(of(h),b=>b.p)} ج</small>`:''}${+h.hall>8?'<small style="color:var(--bad)">راجع رقم الصالة، غالباً فيه غلط</small>':''}</div><button data-house="${s.houses.indexOf(h)}">عدّل</button>${of(h).length?'':`<button data-del="houses:${s.houses.indexOf(h)}">امسح</button>`}</div>${of(h).map(b=>bookRow(b)).join('')}</div>`).join('')}</div>`).join('')||'<div class="card">الخريطة هتظهر أول ما تضيف دار أو كتاب.</div>')},
+day(){
+  const items=(key,label)=>s[key].map((x,i)=>`<div class="row card ${x.done?'done':''}"><input type="checkbox" data-tick="${key}:${i}" ${x.done?'checked':''} aria-label="تم"><div class="grow">${label(x)}</div><button data-del="${key}:${i}">امسح</button></div>`).join('');
+  s.plan.sort((a,b)=>cmp(a.time,b.time));
+  return `<h1>يومي</h1><h2>المواعيد</h2>${items('plan',p=>esc(p.w)+`<small>${clock(p.time)}</small>`)}
+<form data-add="plan" class="row"><input type="time" name="time" required aria-label="الساعة"><input class="grow" name="w" placeholder="ندوة، غدا..." required><button class="primary">ضيف</button></form>
+<h2>في الشنطة</h2>${items('bag',x=>esc(x.n))}<form data-add="bag" class="row"><input class="grow" name="n" placeholder="حاجة تانية" required><button class="primary">ضيف</button></form>
+<h2>نسخة من بياناتك</h2><div class="card"><small>انسخ النص واحفظه، أو الصق نسخة قديمة ودوس استرجاع.</small><textarea id="bk" class="wide" rows="3" aria-label="نسخة البيانات"></textarea><div class="row"><button id="export">طلّع النسخة</button><button id="import">استرجاع</button></div><small id="msg"></small></div>`}
+};
+function shelf(){
+  const colors=['#2a7f6f','#b03a48','#3552b5','#a86a12','#6d4597','#1f6f9c'],got=s.books.filter(b=>b.done).length;
+  return `<h2>رف كتبي</h2><div class="case"><div class="books">${s.books.map((b,i)=>`<button class="spine ${b.done?'got':''} ${b.must?'must':''}" data-edit="${i}" style="--c:${colors[Math.max(0,s.houses.findIndex(h=>h.n===b.h))%6]};height:${104+b.t.length*5%23}px" aria-label="${esc(b.t)}">${esc(b.t)}</button>`).join('')}</div></div><small>${!s.books.length?'الرف مستني أول كتاب.':got===s.books.length?'الرف اكتمل، مبروك! 🎉':'الكتاب بيتلوّن لما تشتريه، وكل دار ليها لون. دوس على أي كتاب تفتحه.'}</small>`;
+}
+function list(){
+  const r=s.books.filter(b=>(filter==='all'||(filter==='left'&&!b.done)||(filter==='done'&&b.done)||(filter==='must'&&b.must))&&norm(b.t+' '+b.h).includes(norm(query)));
+  return r.length?`<div class="card">${r.map(b=>bookRow(b,1)).join('')}</div>`:'<div class="card">مفيش كتب هنا.</div>';
+}
+const clock=t=>{const [h,m]=String(t).split(':');return `${h%12||12}:${esc(m)} ${h<12?'ص':'م'}`};
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){$('#warn').hidden=false}}
+const looks={'':'تلقائي',day:'نهاري',night:'ليلي',green:'مكتبة',plum:'بنفسجي'};
+const picker=()=>`<h2>شكل الموقع</h2><div class="looks">${Object.entries(looks).map(([k,l])=>`<button data-look-set="${k}" class="sw-${k||'auto'}" aria-pressed="${(s.look||'')===k}">${l}</button>`).join('')}</div>`;
+function share(){return sorted().filter(h=>of(h).length).map(h=>`${h.n} (${h.hall?'صالة '+h.hall+(h.booth?'، جناح '+h.booth:''):'المكان لسه'})\n`+of(h).map(b=>`${b.done?'✓':'-'} ${b.t}: ${num(b.p)} ج`).join('\n')).join('\n\n')}
+function draw(){
+  document.documentElement.dataset.look=s.look||'';
+  s.houses.forEach(h=>{h.hall=latin(h.hall);h.booth=code(h.booth)});
+  s.books.forEach(b=>b.h=house(b.h).n);
+  const v=views[location.hash.slice(1)]?location.hash.slice(1):'home';
+  $('#app').innerHTML=views[v]();
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+  save();
+}
+const field=(l,n,v,a='')=>`<label>${l}<input class="wide" name="${n}" value="${esc(v)}" ${a}></label>`;
+function open(html,submit){
+  const d=$('#dlg');d.innerHTML=`<form>${html}<button class="primary">احفظ</button><button type="button" data-close>إلغاء</button></form>`;
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target)));d.close();draw()};d.showModal();
+}
+function bookForm(i){
+  const b=s.books[i]||{t:'',p:'',h:'',paid:''};
+  open(field('اسم الكتاب','t',b.t,'required')+field('دار النشر','h',b.h,'required list="pubs"')+`<datalist id="pubs">${s.houses.map(h=>`<option value="${esc(h.n)}">`).join('')}</datalist>`+field('السعر المتوقع','p',b.p,'inputmode="decimal" pattern="[0-9٠-٩.٫]+" required')+(b.done?field('دفعت فيه كام؟','paid',paid(b),'inputmode="decimal" pattern="[0-9٠-٩.٫]+"'):'')+`<label class="row"><input type="checkbox" name="must" ${b.must?'checked':''}> لازم أرجع بيه</label>`+(s.books[i]?`<button type="button" data-del="books:${i}">امسح الكتاب</button>`:''),o=>{o.must=!!o.must;s.books[i]?Object.assign(s.books[i],o):s.books.push(o)});
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(t.id==='addBook')bookForm();
+  else if(t.id==='addHouse')open('<b>دار نشر جديدة</b>'+field('اسم الدار','n','','required')+addr({}),o=>{if(!trim(o.n))return;place(house(o.n),o,true);location.hash='map'});
+  else if(d.house){const h=s.houses[d.house];open(field('اسم الدار','n',h.n,'required')+addr(h),o=>{const n=trim(o.n);if(n&&!s.houses.some(x=>x!==h&&norm(x.n)===norm(n))){s.books.forEach(b=>{if(b.h===h.n)b.h=n});h.n=n}place(h,o)})}
+  else if(d.del){const [k,i]=d.del.split(':');backup=JSON.stringify(s);s[k].splice(+i,1);$('#dlg').close();draw();$('#toast').hidden=false;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#toast').hidden=true,5000)}
+  else if('lookSet' in d){s.look=d.lookSet;draw()}
+  else if(t.id==='share'){const x=share();try{await navigator.clipboard.writeText(x);t.textContent='اتنسخت'}catch(err){const o=$('#out');o.hidden=false;o.value=x;o.select()}}
+  else if(t.id==='undo'){s=JSON.parse(backup);$('#toast').hidden=true;draw()}
+  else if(t.id==='export'){const a=$('#bk');a.value=JSON.stringify(s);a.select();try{await navigator.clipboard.writeText(a.value);$('#msg').textContent='اتنسخت'}catch(x){$('#msg').textContent='انسخ النص المتحدد'}}
+  else if(t.id==='import'){try{const o=JSON.parse($('#bk').value);if(!['books','houses','plan','bag'].every(k=>Array.isArray(o[k])))throw 0;s=o;draw()}catch(x){$('#msg').textContent='النص ده مش نسخة كاملة، الصقه كله تاني'}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.buy){const b=s.books[d.buy];b.done=t.checked;b.paid='';draw();if(b.done)bookForm(s.books.indexOf(b))}
+  else if(d.tick){const [k,i]=d.tick.split(':');s[k][i].done=t.checked;draw()}
+  else if(d.set){s[d.set]=t.value;draw()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;$('#list').innerHTML=list()}});
+document.addEventListener('submit',e=>{const k=e.target.dataset.add;if(k){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));if(k==='house'){if(!trim(o.n))return;const h=house(o.n);h.hall=trim(o.hall)||h.hall;h.booth=trim(o.booth)||h.booth}else s[k].push(o);draw()}});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+draw();
+</script>
+<script>
+// الصق إعدادات Firebase هنا
+const firebaseConfig={apiKey:'AIzaSyC0-PXUpdBJEFmYQc0EyPfC4_RS2L9PA14',authDomain:'ktab-74cba.firebaseapp.com',projectId:'ktab-74cba',appId:'1:122239200641:web:20f9b43efc01b217554c80'};
+(async()=>{
+  if(!firebaseConfig.apiKey)return;
+  const bar=document.createElement('div');bar.className='card row';bar.style.cssText='max-width:528px;margin:12px auto 0';
+  bar.innerHTML='<span class="grow" role="status">بنجهّز الدخول...</span><button class="primary" hidden></button>';
+  $('#app').before(bar);
+  const [label,btn]=bar.children;
+  try{
+    for(const n of ['app','auth','firestore'])await new Promise((ok,no)=>{const e=document.createElement('script');e.src=`https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`;e.onload=ok;e.onerror=no;document.head.append(e)});
+    firebase.initializeApp(firebaseConfig);
+  }catch(e){label.textContent='مفيش اتصال، بياناتك محفوظة على الجهاز.';return}
+  const auth=firebase.auth(),db=firebase.firestore();
+  const sig=()=>{const {updated,owner,...rest}=s;return JSON.stringify(rest)};
+  const empty=JSON.stringify(s.books)==='[]'&&!s.houses.length&&!s.plan.length&&s.budget==='';
+  let last=sig(),ref=null,stop=null,timer,ready=false;
+  const push=()=>{clearTimeout(timer);timer=setTimeout(()=>ref&&ref.set({data:JSON.stringify(s),updated:s.updated}).then(()=>label.textContent='اتحفظ على حسابك').catch(()=>label.textContent='الحفظ أونلاين فشل'),700)};
+  const local=save;
+  save=function(){const now=sig();if(now!==last){last=now;s.updated=Date.now();if(ready)push()}local()};
+  auth.onAuthStateChanged(user=>{
+    if(stop)stop();stop=ref=null;ready=false;btn.hidden=false;
+    btn.textContent=user?'خروج':'ادخل بجوجل';
+    label.textContent=user?'أهلاً '+(user.displayName||''):'سجّل دخول عشان بياناتك تتحفظ';
+    btn.onclick=()=>user?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>label.textContent='الدخول فشل، افتح الموقع في كروم أو سفاري وجرّب تاني');
+    if(!user)return;
+    ref=db.collection('users').doc(user.uid);
+    const other=s.owner&&s.owner!==user.uid;
+    let first=true;
+    stop=ref.onSnapshot(snap=>{
+      if(snap.metadata.hasPendingWrites||(!snap.exists&&snap.metadata.fromCache))return;
+      const cloud=snap.exists?snap.data():null;
+      if(cloud&&(other&&first||(first&&(empty||!s.owner))||cloud.updated>(s.updated||0))){
+        try{localStorage.setItem(K+'-backup',JSON.stringify(s))}catch(e){}
+        s=JSON.parse(cloud.data);s.owner=user.uid;last=sig();ready=true;draw();
+      }else{
+        if(!cloud&&other){s={budget:'',extra:'',date:'',books:[],houses:[],plan:[],bag:[],look:s.look};last=sig()}
+        s.owner=user.uid;ready=true;local();draw();
+        if(!cloud||s.updated>cloud.updated){s.updated=s.updated||Date.now();push()}
+      }
+      first=false;
+    },()=>label.textContent='مش قادر أقرا بياناتك، راجع قواعد Firestore');
+  });
+})();
+</script>
+</body>
+</html>
