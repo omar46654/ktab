@@ -177,19 +177,19 @@ function draw(){
   save();
 }
 const field=(l,n,v,a='')=>`<label>${l}<input class="wide" name="${n}" value="${esc(v)}" ${a}></label>`;
-function open(html,submit){
+function openForm(html,submit){
   const d=$('#dlg');d.innerHTML=`<form>${html}<button class="primary">احفظ</button><button type="button" data-close>إلغاء</button></form>`;
   d.querySelector('form').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target)));d.close();draw()};d.showModal();
 }
 function bookForm(i){
   const b=s.books[i]||{t:'',p:'',h:'',paid:''};
-  open(field('اسم الكتاب','t',b.t,'required')+field('دار النشر','h',b.h,'required list="pubs"')+`<datalist id="pubs">${s.houses.map(h=>`<option value="${esc(h.n)}">`).join('')}</datalist>`+field('السعر المتوقع','p',b.p,'inputmode="decimal" pattern="[0-9٠-٩.٫]+" required')+(b.done?field('دفعت فيه كام؟','paid',paid(b),'inputmode="decimal" pattern="[0-9٠-٩.٫]+"'):'')+`<label class="row"><input type="checkbox" name="must" ${b.must?'checked':''}> لازم أرجع بيه</label>`+(s.books[i]?`<button type="button" data-del="books:${i}">امسح الكتاب</button>`:''),o=>{o.must=!!o.must;s.books[i]?Object.assign(s.books[i],o):s.books.push(o)});
+  openForm(field('اسم الكتاب','t',b.t,'required')+field('دار النشر','h',b.h,'required list="pubs"')+`<datalist id="pubs">${s.houses.map(h=>`<option value="${esc(h.n)}">`).join('')}</datalist>`+field('السعر المتوقع','p',b.p,'inputmode="decimal" pattern="[0-9٠-٩.٫]+" required')+(b.done?field('دفعت فيه كام؟','paid',paid(b),'inputmode="decimal" pattern="[0-9٠-٩.٫]+"'):'')+`<label class="row"><input type="checkbox" name="must" ${b.must?'checked':''}> لازم أرجع بيه</label>`+(s.books[i]?`<button type="button" data-del="books:${i}">امسح الكتاب</button>`:''),o=>{o.must=!!o.must;s.books[i]?Object.assign(s.books[i],o):s.books.push(o)});
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(t.id==='addBook')bookForm();
-  else if(t.id==='addHouse')open('<b>دار نشر جديدة</b>'+field('اسم الدار','n','','required')+addr({}),o=>{if(!trim(o.n))return;place(house(o.n),o,true);location.hash='map'});
-  else if(d.house){const h=s.houses[d.house];open(field('اسم الدار','n',h.n,'required')+addr(h),o=>{const n=trim(o.n);if(n&&!s.houses.some(x=>x!==h&&norm(x.n)===norm(n))){s.books.forEach(b=>{if(b.h===h.n)b.h=n});h.n=n}place(h,o)})}
+  else if(t.id==='addHouse')openForm('<b>دار نشر جديدة</b>'+field('اسم الدار','n','','required')+addr({}),o=>{if(!trim(o.n))return;place(house(o.n),o,true);location.hash='map'});
+  else if(d.house){const h=s.houses[d.house];openForm(field('اسم الدار','n',h.n,'required')+addr(h),o=>{const n=trim(o.n);if(n&&!s.houses.some(x=>x!==h&&norm(x.n)===norm(n))){s.books.forEach(b=>{if(b.h===h.n)b.h=n});h.n=n}place(h,o)})}
   else if(d.del){const [k,i]=d.del.split(':');backup=JSON.stringify(s);s[k].splice(+i,1);$('#dlg').close();draw();$('#toast').hidden=false;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#toast').hidden=true,5000)}
   else if('lookSet' in d){s.look=d.lookSet;draw()}
   else if(t.id==='share'){const x=share();try{await navigator.clipboard.writeText(x);t.textContent='اتنسخت'}catch(err){const o=$('#out');o.hidden=false;o.value=x;o.select()}}
